@@ -52,11 +52,8 @@ FIGL_LOGIN_BG_IMAGE_URL = getattr(settings, "FIGL_LOGIN_BG_IMAGE_URL", None)
 
 # Home page (launcher) heading
 FIGL_HOME_TITLE = getattr(settings, "FIGL_HOME_TITLE", "Flying Dangerous")
-FIGL_HOME_TAGLINE = getattr(
-    settings,
-    "FIGL_HOME_TAGLINE",
-    "Every FIGL auth page, grouped by what you're trying to do.",
-)
+# Optional line under the title; empty by default
+FIGL_HOME_TAGLINE = getattr(settings, "FIGL_HOME_TAGLINE", "")
 
 # Home page (launcher) sections.
 # Each section: id, name, icon (Font Awesome class), color, items.

@@ -97,7 +97,7 @@ Customize the heading and the sections in `local.py`:
 
 ```python
 FIGL_HOME_TITLE = "Flying Dangerous"
-FIGL_HOME_TAGLINE = "Every FIGL auth page, grouped by what you're trying to do."
+FIGL_HOME_TAGLINE = ""  # optional line under the title, hidden when empty
 
 # color: teal, info, danger, warning, violet or muted
 # icon: any Font Awesome 6 class
