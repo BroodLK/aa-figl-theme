@@ -77,6 +77,60 @@ FIGL_LOGIN_VIDEO_URL = "/static/figl_theme/video/login_bg.mp4"  # or remote URL
 FIGL_LOGIN_BG_IMAGE_URL = "/static/figl_theme/img/login_poster.jpg"
 ```
 
+## Home page
+
+The theme ships a home page (launcher) at `/figl_theme/`, linked as **Home** at the top of the sidebar. It shows a banner with the EVE clock and your header links, a search box (press `/` to focus it, Enter to open the first match, Esc to clear) and every auth page grouped by what you're trying to do.
+
+Any logged-in user can open it. Each link still enforces its own app's permissions.
+
+- Links to site paths that don't resolve (the app isn't installed) are hidden automatically.
+- Links with a `perm` are only shown to users who have that permission.
+- Sections with nothing left to show are hidden.
+
+To make it the page members land on after login, add this to `local.py`:
+
+```python
+LOGIN_REDIRECT_URL = "figl_theme:index"
+```
+
+Customize the heading and the sections in `local.py`:
+
+```python
+FIGL_HOME_TITLE = "Flying Dangerous"
+FIGL_HOME_TAGLINE = ""  # optional line under the title, hidden when empty
+
+# color: teal, info, danger, warning, violet or muted
+# icon: any Font Awesome 6 class
+FIGL_HOME_SECTIONS = [
+    {
+        "id": "fleet",
+        "name": "Fleet",
+        "icon": "fa-solid fa-jet-fighter",
+        "color": "info",
+        "items": [
+            {
+                "label": "Fleet Operations",
+                "url": "/optimer/",
+                "description": "Scheduled ops and form-up times",
+            },
+            {
+                "label": "Group Management",
+                "url": "/groupmanagement/requests/",
+                "description": "Approve group requests",
+                "perm": "auth.group_management",
+            },
+            {
+                "label": "Sov Timers",
+                "url": "https://sovtimers.winterco.org/",
+                "description": "Sovereignty timers",
+            },
+        ],
+    },
+]
+```
+
+The default sections are in `figl_theme/app_settings.py` (`DEFAULT_FIGL_HOME_SECTIONS`).
+
 ## Notes
 
 - The template override adds the top info header (EVE time, killboard, Dotlan) and customizes the main navbar.
